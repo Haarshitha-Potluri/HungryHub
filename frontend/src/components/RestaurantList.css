@@ -1,0 +1,66 @@
+.restaurant-container{
+padding:30px;
+background:#f6f6f6;
+min-height:100vh;
+}
+
+.restaurant-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(440px,1fr));
+gap:25px;
+margin-top:20px;
+}
+
+.restaurant-card{
+background:white;
+border-radius:12px;
+overflow:hidden;
+box-shadow:0 4px 12px rgba(0,0,0,0.1);
+cursor:pointer;
+transition:transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.restaurant-card:hover{
+transform:translateY(-6px);
+box-shadow:0 8px 20px rgba(0,0,0,0.15);
+}
+
+.restaurant-image{
+width:75%;
+height:200px;
+object-fit:cover;
+padding-left: 60px;
+}
+
+.restaurant-info{
+padding:15px;
+}
+
+.location{
+color:#777;
+font-size:14px;
+margin-top:4px;
+}
+
+.restaurant-details{
+display:flex;
+justify-content:space-between;
+margin-top:10px;
+font-size:14px;
+}
+
+.rating{
+background:#48c479;
+color:white;
+padding:3px 6px;
+border-radius:5px;
+font-size:12px;
+}
+
+.time{
+color:#444;
+}
+
+.fee{
+color:#444;
+}
