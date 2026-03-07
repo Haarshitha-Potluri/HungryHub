@@ -1,0 +1,14 @@
+com\quickbite\quickbite\service\UserService.class
+com\quickbite\quickbite\model\Restaurant.class
+com\quickbite\quickbite\model\User.class
+com\quickbite\quickbite\repository\UserRepository.class
+com\quickbite\quickbite\repository\OrderRepository.class
+com\quickbite\quickbite\controller\OrderController.class
+com\quickbite\quickbite\controller\UserController.class
+com\quickbite\quickbite\QuickbiteApplication.class
+com\quickbite\quickbite\repository\RestaurantRepository.class
+com\quickbite\quickbite\service\OrderService.class
+com\quickbite\quickbite\service\RestaurantService.class
+com\quickbite\quickbite\controller\RestaurantController.class
+com\quickbite\quickbite\model\MenuItem.class
+com\quickbite\quickbite\model\Order.class
