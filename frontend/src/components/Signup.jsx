@@ -1,174 +1,175 @@
 import React, { useState } from "react";
 import API from "../services/api";
 import { useNavigate, Link } from "react-router-dom";
+import logo from "../assets/logo.jpeg"; // ✅ SAME BG
 
 function Signup() {
 
-const navigate = useNavigate();
+  const navigate = useNavigate();
 
-const [user,setUser]=useState({
-username:"",
-email:"",
-password:"",
-mobileNumber:""
-});
+  const [user, setUser] = useState({
+    username: "",
+    email: "",
+    password: "",
+    mobileNumber: ""
+  });
 
-const handleChange=(e)=>{
-setUser({...user,[e.target.name]:e.target.value});
-};
+  const handleChange = (e) => {
+    setUser({ ...user, [e.target.name]: e.target.value });
+  };
 
-const handleSubmit=async(roleType)=>{
+  const handleSubmit = async (roleType) => {
 
-try{
+    try {
 
-const payload = {
-...user,
-role: roleType
-};
+      const payload = {
+        ...user,
+        role: roleType
+      };
 
-await API.post("/signup",payload);
+      await API.post("/signup", payload);
 
-alert(roleType + " account created successfully");
+      alert(roleType + " account created successfully");
 
-// redirect to login page
-navigate("/");
+      navigate("/login"); // ✅ FIXED
 
-}catch(error){
+    } catch (error) {
+      alert("Error creating account");
+    }
+  };
 
-alert("Error creating account");
+  return (
+    <div style={styles.container}>
 
+      <div style={styles.card}>
+
+        <h2 style={styles.title}>Signup ✍️</h2>
+
+        <input
+          name="username"
+          placeholder="Username"
+          style={styles.input}
+          onChange={handleChange}
+        />
+
+        <input
+          name="email"
+          placeholder="Email"
+          style={styles.input}
+          onChange={handleChange}
+        />
+
+        <input
+          name="password"
+          type="password"
+          placeholder="Password"
+          style={styles.input}
+          onChange={handleChange}
+        />
+
+        <input
+          name="mobileNumber"
+          placeholder="Mobile Number"
+          style={styles.input}
+          onChange={handleChange}
+        />
+
+        <button
+          style={styles.customerBtn}
+          onClick={() => handleSubmit("customer")}
+        >
+          Signup as Customer 🍔
+        </button>
+
+        <button
+          style={styles.adminBtn}
+          onClick={() => handleSubmit("admin")}
+        >
+          Signup as Admin 👨‍💼
+        </button>
+
+        <p style={styles.text}>
+          Already a member?{" "}
+          <Link to="/login" style={styles.link}>
+            Login
+          </Link>
+        </p>
+
+      </div>
+
+    </div>
+  );
 }
 
-};
+const styles = {
+  container: {
+    height: "100vh",
+    backgroundImage: `linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url(${logo})`,
+    backgroundSize: "cover",
+    backgroundPosition: "center",
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center"
+  },
 
-return(
+  card: {
+    background: "rgba(255,255,255,0.15)",
+    backdropFilter: "blur(12px)",
+    padding: "30px",
+    borderRadius: "15px",
+    boxShadow: "0 8px 25px rgba(0,0,0,0.3)",
+    width: "320px",
+    textAlign: "center"
+  },
 
-<div style={styles.container}>
+  title: {
+    marginBottom: "20px",
+    color: "white"
+  },
 
-<div style={styles.card}>
+  input: {
+    width: "100%",
+    padding: "10px",
+    margin: "10px 0",
+    borderRadius: "8px",
+    border: "none"
+  },
 
-<h2>Signup ✍️</h2>
+  customerBtn: {
+    width: "100%",
+    padding: "10px",
+    marginTop: "10px",
+    background: "#ff4d4d",
+    color: "white",
+    border: "none",
+    borderRadius: "8px",
+    cursor: "pointer",
+    fontWeight: "bold"
+  },
 
-<input
-name="username"
-placeholder="Username"
-style={styles.input}
-onChange={handleChange}
-/>
+  adminBtn: {
+    width: "100%",
+    padding: "10px",
+    marginTop: "10px",
+    background: "#333",
+    color: "white",
+    border: "none",
+    borderRadius: "8px",
+    cursor: "pointer",
+    fontWeight: "bold"
+  },
 
-<input
-name="email"
-placeholder="Email"
-style={styles.input}
-onChange={handleChange}
-/>
+  text: {
+    marginTop: "15px",
+    fontSize: "14px",
+    color: "white"
+  },
 
-<input
-name="password"
-type="password"
-placeholder="Password"
-style={styles.input}
-onChange={handleChange}
-/>
-
-<input
-name="mobileNumber"
-placeholder="Mobile Number"
-style={styles.input}
-onChange={handleChange}
-/>
-
-<button
-style={styles.customerBtn}
-onClick={()=>handleSubmit("customer")}
->
-Signup as Customer 🍔
-</button>
-
-<button
-style={styles.adminBtn}
-onClick={()=>handleSubmit("admin")}
->
-Signup as Admin 👨‍💼
-</button>
-
-<p style={styles.text}>
-Already a member?{" "}
-<Link to="/" style={styles.link}>
-Login
-</Link>
-</p>
-
-</div>
-
-</div>
-
-);
-
-}
-
-const styles={
-
-container:{
-display:"flex",
-justifyContent:"center",
-alignItems:"center",
-height:"80vh",
-background:"#f5f5f5"
-},
-
-card:{
-background:"white",
-padding:"40px",
-borderRadius:"10px",
-boxShadow:"0 4px 12px rgba(0,0,0,0.1)",
-textAlign:"center",
-width:"320px"
-},
-
-input:{
-width:"100%",
-padding:"10px",
-margin:"10px 0",
-borderRadius:"6px",
-border:"1px solid #ccc"
-},
-
-customerBtn:{
-width:"100%",
-padding:"10px",
-marginTop:"10px",
-background:"#ff4d4d",
-color:"white",
-border:"none",
-borderRadius:"6px",
-cursor:"pointer",
-fontWeight:"bold"
-},
-
-adminBtn:{
-width:"100%",
-padding:"10px",
-marginTop:"10px",
-background:"#333",
-color:"white",
-border:"none",
-borderRadius:"6px",
-cursor:"pointer",
-fontWeight:"bold"
-},
-
-text:{
-marginTop:"15px",
-fontSize:"14px"
-},
-
-link:{
-color:"#ff4d4d",
-textDecoration:"none",
-fontWeight:"bold"
-}
-
+  link: {
+    color: "#ff4d4d",
+    textDecoration: "none",
+    fontWeight: "bold"
+  }
 };
 
 export default Signup;

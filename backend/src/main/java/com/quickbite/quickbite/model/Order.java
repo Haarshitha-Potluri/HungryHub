@@ -4,7 +4,7 @@ import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name="orders")
+@Table(name = "orders")
 public class Order {
 
     @Id
@@ -17,33 +17,47 @@ public class Order {
 
     private LocalDateTime orderDate;
 
-    public Order(){}
+    // ✅ NEW: Link Order to User
+    @ManyToOne
+    @JoinColumn(name = "user_id")
+    private User user;
 
-    public Long getId(){
+    public Order() {}
+
+    public Long getId() {
         return id;
     }
 
-    public double getTotalPrice(){
+    public double getTotalPrice() {
         return totalPrice;
     }
 
-    public void setTotalPrice(double totalPrice){
+    public void setTotalPrice(double totalPrice) {
         this.totalPrice = totalPrice;
     }
 
-    public String getStatus(){
+    public String getStatus() {
         return status;
     }
 
-    public void setStatus(String status){
+    public void setStatus(String status) {
         this.status = status;
     }
 
-    public LocalDateTime getOrderDate(){
+    public LocalDateTime getOrderDate() {
         return orderDate;
     }
 
-    public void setOrderDate(LocalDateTime orderDate){
+    public void setOrderDate(LocalDateTime orderDate) {
         this.orderDate = orderDate;
+    }
+
+    // ✅ NEW getters/setters
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
     }
 }

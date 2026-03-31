@@ -15,6 +15,7 @@ import AdminDashboard from "./components/admin/AdminDashboard";
 import ManageRestaurants from "./components/admin/ManageRestaurants";
 import ManageMenu from "./components/admin/ManageMenu";
 import ManageOrders from "./components/admin/ManageOrders";
+import Home from "./components/Home";
 
 
 import { CartProvider } from "./context/CartContext";
@@ -26,10 +27,10 @@ function App() {
       <BrowserRouter>
 
         <Navbar/>
+<Routes>
 
-        <Routes>
-
-<Route path="/" element={<Login/>}/>
+<Route path="/" element={<Home/>}/>  
+<Route path="/login" element={<Login/>}/>
 <Route path="/signup" element={<Signup/>}/>
 
 <Route

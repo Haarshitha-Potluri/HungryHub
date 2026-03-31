@@ -19,14 +19,14 @@ return(
 
 <div style={styles.navbar}>
 
-<h2 style={styles.logo}>QuickBite ⚡🍔</h2>
+<h2 style={styles.logo}>Hungry Hut</h2>
 
 <div>
 
 {/* Not logged in */}
 {!role && (
 <>
-<Link to="/" style={styles.link}>Login 🔐</Link>
+<Link to="/login" style={styles.link}>Login 🔐</Link>
 <Link to="/signup" style={styles.link}>Signup ✍️</Link>
 </>
 )}
@@ -72,7 +72,7 @@ display:"flex",
 justifyContent:"space-between",
 alignItems:"center",
 padding:"15px",
-background:"#ff4d4d",
+background:"#023a18",
 color:"white"
 },
 
